@@ -1,5 +1,13 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="twilio.flutter.programmable_video_example">
+<!--<manifest xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    package="twilio.flutter.programmable_video_example">-->
+<!--    &lt;!&ndash; Flutter needs it to communicate with the running application-->
+<!--         to allow setting breakpoints, to provide hot reload, etc.-->
+<!--    &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.INTERNET"/>-->
+<!--</manifest>-->
+
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Flutter needs it to communicate with the running application
          to allow setting breakpoints, to provide hot reload, etc.
     -->

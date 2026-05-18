@@ -1,16 +1,38 @@
-buildscript {
-    ext.kotlin_version = '1.6.10'
-    repositories {
-        google()
-        mavenCentral()
-    }
+//buildscript {
+//    ext.kotlin_version = '1.6.10'
+//    repositories {
+//        google()
+//        mavenCentral()
+//    }
+//
+//    dependencies {
+//        classpath 'com.android.tools.build:gradle:7.0.4'
+//        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+//        classpath 'com.google.gms:google-services:4.3.3'
+//    }
+//}
+//
+//allprojects {
+//    repositories {
+//        google()
+//        mavenCentral()
+//    }
+//}
+//
+//rootProject.buildDir = '../build'
+//subprojects {
+//    project.buildDir = "${rootProject.buildDir}/${project.name}"
+//}
+//subprojects {
+//    project.evaluationDependsOn(':app')
+//}
+//
+//task clean(type: Delete) {
+//    delete rootProject.buildDir
+//}
 
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.0.4'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.google.gms:google-services:4.3.3'
-    }
-}
+
+import groovy.xml.XmlSlurper
 
 allprojects {
     repositories {
@@ -26,7 +48,23 @@ subprojects {
 subprojects {
     project.evaluationDependsOn(':app')
 }
+// TODO
+//subprojects { project ->
+//    project.plugins.withId('com.android.library') {
+//        def androidExt = project.extensions.findByName('android')
+//        if (androidExt != null && (!androidExt.hasProperty('namespace') || androidExt.namespace == null || androidExt.namespace.toString().trim().isEmpty())) {
+//            def manifestFile = androidExt.sourceSets.main.manifest.srcFile
+//            if (manifestFile?.exists()) {
+//                def manifest = new XmlSlurper(false, false).parse(manifestFile)
+//                def manifestPackage = manifest.@package?.text()
+//                if (manifestPackage) {
+//                    androidExt.namespace manifestPackage
+//                }
+//            }
+//        }
+//    }
+//}
 
-task clean(type: Delete) {
+tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
